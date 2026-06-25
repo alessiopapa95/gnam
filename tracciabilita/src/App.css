@@ -1,0 +1,228 @@
+* { box-sizing: border-box; }
+
+:root {
+  --sfondo: #f5f7fb;
+  --testo: #1f2430;
+  --testo-secondario: #6b7280;
+  --bordo: #ececf3;
+  --ombra: 0 4px 16px rgba(31, 36, 48, 0.06);
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--sfondo);
+  color: var(--testo);
+}
+
+.app { display: flex; min-height: 100vh; }
+
+/* ---------- Sidebar ---------- */
+
+.barra-laterale {
+  width: 300px;
+  flex-shrink: 0;
+  background: white;
+  border-right: 1px solid var(--bordo);
+  padding: 24px 16px;
+  overflow-y: auto;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.marchio { padding: 0 8px 20px; }
+.marchio .titolo { font-size: 20px; font-weight: 800; color: var(--testo); margin: 0; }
+.marchio .sottotitolo { font-size: 12px; color: var(--testo-secondario); margin: 2px 0 0; }
+
+.gruppo-attore { margin-bottom: 20px; }
+
+.etichetta-gruppo {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 8px;
+  margin: 0 0 8px;
+}
+
+.voce-requisito {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.voce-requisito:hover { background: var(--sfondo); }
+
+.codice-requisito { font-size: 11px; font-weight: 800; color: var(--testo-secondario); }
+.voce-requisito.attivo .codice-requisito { color: inherit; }
+.nome-caso-uso { font-size: 13px; font-weight: 600; color: var(--testo); }
+
+/* ---------- Area contenuto ---------- */
+
+.area-contenuto { flex: 1; padding: 32px 40px 80px; max-width: 760px; }
+
+.vista-flusso { display: flex; flex-direction: column; }
+
+.intestazione-flusso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 3px solid;
+}
+
+.intestazione-flusso h2 { margin: 0; font-size: 26px; }
+
+.badge-attore {
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.freccia-flusso {
+  align-self: center;
+  font-size: 20px;
+  color: #c7ccd6;
+  margin: 4px 0;
+}
+
+.card-step {
+  background: white;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: var(--ombra);
+}
+
+.etichetta-step {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--testo-secondario);
+  margin: 0 0 10px;
+}
+
+.titolo-step { font-size: 17px; font-weight: 800; margin: 0 0 6px; }
+.testo-step { font-size: 14px; line-height: 1.55; color: var(--testo); margin: 0; }
+
+/* ---------- Schema classi a livelli ---------- */
+
+.schema-classi { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+
+.livello-schema {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.box-classe {
+  border-radius: 10px;
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 110px;
+  border: 1.5px solid;
+}
+
+.stereotipo-classe { font-size: 10px; opacity: 0.75; }
+.nome-classe { font-size: 13px; font-weight: 700; }
+
+.box-Controller { background: #fff7ed; border-color: #f59e0b; color: #92400e; }
+.box-Modulo { background: #fef3c7; border-color: #d97706; color: #92400e; }
+.box-Model { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+.box-Blackbox { background: #f1f5f9; border-color: #94a3b8; color: #475569; border-style: dashed; }
+
+.riga-servizi {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.etichetta-servizi { font-size: 12px; color: var(--testo-secondario); font-weight: 600; }
+
+/* ---------- Diagramma di sequenza ---------- */
+
+.conteggio-diagrammi { font-weight: 600; color: #9ca3af; text-transform: none; letter-spacing: normal; }
+
+.selettore-diagrammi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pillola-diagramma {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--bordo);
+  background: var(--sfondo);
+  color: var(--testo-secondario);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pillola-diagramma:hover { background: #eef0f5; }
+
+.pillola-diagramma.attiva {
+  background: #1f2430;
+  color: white;
+  border-color: #1f2430;
+}
+
+.immagine-sequenza {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--bordo);
+  display: block;
+}
+
+.suggerimento-zoom { font-size: 12px; color: var(--testo-secondario); margin: 8px 0 0; text-align: center; }
+
+/* ---------- Implementazione ---------- */
+
+.riga-chip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+
+.chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-family: "SF Mono", Menlo, monospace;
+}
+
+.chip-frontend { background: #ede9fe; color: #5b21b6; }
+.chip-endpoint { background: #dbeafe; color: #1d4ed8; }
+
+/* ---------- Nota incongruenza ---------- */
+
+.nota-incongruenza {
+  margin-top: 16px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: #92400e;
+  line-height: 1.5;
+}

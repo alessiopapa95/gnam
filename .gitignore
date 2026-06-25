@@ -1,0 +1,27 @@
+# Dipendenze
+node_modules/
+venv/
+__pycache__/
+*.pyc
+
+# Database (rigenerato automaticamente dal seed)
+backend/gnam.db
+backend/gnam.db-journal
+
+# File di sistema
+.DS_Store
+
+# Visual Paradigm: file di lock/backup dei diagrammi, non servono nel repo
+*.vpp.lck
+*.vpp.bak_*
+
+# Editor
+.vscode/
+.idea/
+
+# File di sessione di Claude Code (locali, non fanno parte del progetto)
+.claude/
+
+# Log
+*.log
+npm-debug.log*

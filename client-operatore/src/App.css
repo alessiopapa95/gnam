@@ -1,0 +1,445 @@
+* { box-sizing: border-box; }
+
+:root {
+  --blu: #1d4ed8;
+  --blu-chiaro: #dbeafe;
+  --blu-scuro: #1e3a8a;
+  --sfondo: #f5f7fb;
+  --testo: #1f2430;
+  --testo-secondario: #6b7280;
+  --bordo: #ececf3;
+  --ombra: 0 4px 16px rgba(31, 36, 48, 0.06);
+  --ombra-hover: 0 10px 24px rgba(29, 78, 216, 0.16);
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--sfondo);
+  color: var(--testo);
+}
+
+/* ---------- Login ---------- */
+
+.contenitore-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #3b82f6 100%);
+}
+
+.contenitore-login form {
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: white;
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+}
+
+.contenitore-login h1 { font-size: 22px; margin: 0 0 6px; color: var(--testo); }
+.contenitore-login p.sottotitolo { margin: 0 0 16px; color: var(--testo-secondario); font-size: 14px; }
+
+input {
+  padding: 12px 14px;
+  border: 1.5px solid var(--bordo);
+  border-radius: 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input:focus { border-color: var(--blu); }
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: var(--blu);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: filter 0.15s, transform 0.1s;
+}
+
+button:hover { filter: brightness(0.92) saturate(1.2); }
+button:active { transform: scale(0.98); }
+
+.errore { color: #dc2626; font-size: 13px; margin: 0; }
+
+/* ---------- Shell applicazione ---------- */
+
+.app { display: flex; height: 100vh; }
+
+.barra-laterale {
+  width: 240px;
+  background: white;
+  border-right: 1px solid var(--bordo);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+}
+
+.marchio { padding: 0 8px 28px; }
+.marchio .titolo { font-size: 20px; font-weight: 800; color: var(--blu-scuro); margin: 0; }
+.marchio .sottotitolo { font-size: 12px; color: var(--testo-secondario); margin: 2px 0 0; }
+
+.voce-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: var(--testo-secondario);
+  background: transparent;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: left;
+  margin-bottom: 4px;
+  transition: background 0.15s, color 0.15s;
+  white-space: pre-line;
+  line-height: 1.3;
+}
+
+.voce-nav:hover { background: var(--sfondo); color: var(--testo); }
+.voce-nav.attivo { background: var(--blu-chiaro); color: var(--blu-scuro); }
+.voce-nav .icona-nav { font-size: 18px; }
+
+.piede-laterale {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--sfondo);
+  font-size: 13px;
+}
+
+.piede-laterale .nome-utente { font-weight: 700; color: var(--testo); }
+.piede-laterale .ruolo-utente { color: var(--testo-secondario); font-size: 12px; }
+
+.area-contenuto { flex: 1; overflow-y: auto; }
+
+.intestazione-pagina { padding: 28px 36px 0; }
+.intestazione-pagina h2 { font-size: 24px; margin: 0; }
+
+.contenuto { padding: 20px 36px 40px; }
+
+/* ---------- Dashboard home ---------- */
+
+.saluto-dashboard { text-align: center; padding: 12px 0 28px; }
+.saluto-dashboard .ciao { font-size: 14px; color: var(--testo-secondario); font-weight: 600; }
+.saluto-dashboard .benvenuto { font-size: 30px; font-weight: 800; margin: 4px 0 0; color: var(--testo); }
+
+.griglia-riquadri {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.riquadro {
+  border-radius: 22px;
+  padding: 26px;
+  cursor: pointer;
+  border: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--ombra);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  background-color: var(--blu-chiaro);
+  color: var(--blu-scuro);
+}
+
+.riquadro:hover { transform: translateY(-4px); box-shadow: var(--ombra-hover); }
+
+.riquadro .icona-riquadro {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.riquadro .titolo-riquadro { font-size: 17px; font-weight: 800; white-space: pre-line; line-height: 1.3; }
+.riquadro .descrizione-riquadro { font-size: 13px; opacity: 0.85; line-height: 1.4; }
+.riquadro .vai-riquadro { font-size: 13px; font-weight: 700; margin-top: 4px; }
+
+/* ---------- Elenco mezzi: lista a righe ---------- */
+
+.elenco-mezzi-righe {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.riga-mezzo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid transparent;
+  margin-bottom: 0;
+  padding: 10px 16px;
+}
+
+.riga-mezzo-selezionabile { cursor: pointer; transition: border-color 0.15s, transform 0.1s, box-shadow 0.15s; }
+.riga-mezzo-selezionabile:hover { transform: translateY(-2px); box-shadow: var(--ombra-hover); }
+.riga-mezzo-selezionabile.selezionato { border-color: var(--blu); background: var(--blu-chiaro); }
+
+.azioni-mezzo-sopra {
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+.cerchio-icona-mezzo {
+  width: 38px;
+  height: 38px;
+  border-radius: 19px;
+  background: var(--sfondo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.dettagli-mezzo { flex: 1; min-width: 0; }
+
+.riga-superiore-mezzo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tipologia-mezzo { font-size: 15px; font-weight: 700; color: var(--testo); }
+
+.badge-stato-mezzo {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.info-secondaria-mezzo { font-size: 12px; color: var(--testo-secondario); margin-top: 4px; }
+.etichetta-bloccato { color: #b91c1c; font-weight: 600; }
+
+/* ---------- Viste dedicate ---------- */
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--ombra);
+  margin-bottom: 20px;
+}
+
+.titolo-sezione { font-size: 17px; margin: 24px 0 12px; }
+
+.tabella {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--ombra);
+}
+
+.tabella th, .tabella td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--bordo);
+  font-size: 14px;
+}
+
+.tabella th { background: #fafafa; font-weight: 700; color: var(--testo-secondario); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+.tabella tr:last-child td { border-bottom: none; }
+
+.form-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.form-inline label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: var(--testo-secondario);
+  gap: 4px;
+}
+
+.vuoto { color: var(--testo-secondario); font-size: 14px; }
+
+/* ---------- Legenda mappa ---------- */
+
+.legenda-tipologie {
+  display: flex;
+  gap: 20px;
+  background: white;
+  border-radius: 14px;
+  padding: 12px 18px;
+  box-shadow: var(--ombra);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.voce-legenda {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--testo);
+}
+
+.puntino-legenda {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ---------- Manutenzioni: form e liste ---------- */
+
+select {
+  padding: 12px 14px;
+  border: 1.5px solid var(--bordo);
+  border-radius: 12px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+}
+
+select:focus { border-color: var(--blu); }
+
+.riga-titolo-sezione {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 24px 0 12px;
+}
+
+.riga-titolo-sezione .titolo-sezione { margin: 0; }
+
+.bottone-secondario {
+  background: var(--sfondo);
+  color: var(--testo-secondario);
+}
+
+.bottone-pericolo { background: #dc2626; }
+
+.scelta-fonte { text-align: center; padding: 8px; }
+
+.etichetta-scelta-fonte {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--testo-secondario);
+  margin: 0 0 16px;
+}
+
+.bottoni-scelta-fonte {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.bottoni-scelta-fonte button {
+  padding: 18px 28px;
+  font-size: 15px;
+  border-radius: 16px;
+}
+
+.mezzo-scelto {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--testo);
+  margin: 0 0 4px;
+  width: 100%;
+}
+
+.elenco-manutenzioni {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.riga-manutenzione {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.azioni-manutenzione {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.azioni-manutenzione button { padding: 8px 14px; font-size: 13px; }
+
+/* ---------- Stato badge generico (es. elenco utenti) ---------- */
+
+.stato {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stato-ok { background: #dcfce7; color: #15803d; }
+.stato-errore { background: #fee2e2; color: #b91c1c; }
+
+.tabella button { padding: 8px 14px; font-size: 13px; }
+
+.barra-disegno-zona {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.contenitore-bottone-inserisci-zona {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.bottone-inserisci-zona {
+  padding: 18px 36px;
+  font-size: 17px;
+  border-radius: 16px;
+}
+
+/* ---------- Report zone indisponibilita' mezzi (OS-02) ---------- */
+
+.riga-zona-indisponibilita { display: flex; flex-direction: column; gap: 8px; }
+
+.valore-ore-indisponibilita {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--blu-scuro);
+}
+
+.barra-contenitore-mini {
+  background: var(--sfondo);
+  border-radius: 6px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.barra-mini { height: 100%; border-radius: 6px; transition: width 0.2s ease; }
+.barra-indisponibilita { background: linear-gradient(90deg, #dc2626 0%, #f87171 100%); }

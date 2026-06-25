@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+gnam.db
+gnam.db-journal
+gnam.db-wal
+gnam.db-shm

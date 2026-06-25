@@ -1,0 +1,91 @@
+import { StyleSheet } from "react-native";
+
+export const colori = {
+  primario: "#2e7d32",
+  secondario: "#1565c0",
+  pericolo: "#c62828",
+  sfondo: "#f5f5f5",
+  testo: "#212121",
+};
+
+export const stili = StyleSheet.create({
+  schermo: { flex: 1, backgroundColor: colori.sfondo },
+  contenuto: { padding: 16, paddingBottom: 32 },
+  titolo: { fontSize: 22, fontWeight: "bold", marginBottom: 12, color: colori.testo },
+  sottotitolo: { fontSize: 16, fontWeight: "600", marginTop: 16, marginBottom: 8 },
+  card: {
+    backgroundColor: "white",
+    borderRadius: 10,
+    padding: 14,
+    marginBottom: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 1,
+  },
+  riga: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  testo: { color: colori.testo, fontSize: 14 },
+  testoSecondario: { color: "#666", fontSize: 12, marginTop: 2 },
+  input: {
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 8,
+    padding: 10,
+    marginBottom: 10,
+    backgroundColor: "white",
+  },
+  bottone: {
+    backgroundColor: colori.primario,
+    borderRadius: 8,
+    padding: 12,
+    alignItems: "center",
+    marginTop: 6,
+  },
+  bottoneTesto: { color: "white", fontWeight: "600" },
+  costoDaPagare: {
+    fontSize: 18,
+    fontWeight: "800",
+    color: colori.testo,
+    textAlign: "center",
+    marginBottom: 8,
+  },
+  bottonePiccolo: {
+    backgroundColor: colori.secondario,
+    borderRadius: 6,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+  },
+  bottonePiccoloTesto: { color: "white", fontSize: 12, fontWeight: "600" },
+  errore: { color: colori.pericolo, marginBottom: 8 },
+  badgeStato: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 12,
+    backgroundColor: "#e0e0e0",
+  },
+  tabBar: {
+    flexDirection: "row",
+    borderTopWidth: 1,
+    borderTopColor: "#ddd",
+    backgroundColor: "white",
+  },
+  tabItem: { flex: 1, alignItems: "center", paddingVertical: 10 },
+  tabTesto: { fontSize: 11, marginTop: 2 },
+  overlayAlto: {
+    position: "absolute",
+    top: 16,
+    left: 16,
+    right: 16,
+  },
+  overlayBasso: {
+    position: "absolute",
+    bottom: 16,
+    left: 16,
+    right: 16,
+  },
+  overlayLegenda: {
+    position: "absolute",
+    top: 100,
+    left: 16,
+  },
+});
